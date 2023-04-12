@@ -66,7 +66,7 @@ use \App\Models\SiteContato;
 $contatos = SiteContato::whereNotIn('motivo_contato', [1,3])->get(); //o IN e NotIn suportam comparações com valores numéricos, strings e datas
 ```
 
-### Eloquent - Selecionamento registros com whereBetween() e whereNotBetween()
+## Eloquent - Selecionamento registros com whereBetween() e whereNotBetween()
 O método de busca whereBetween() realiza a busca em que os parâmetros seja um intervalo de valores. Por exemplo realziar a busca de que mutivo contato esteja entre 1 e 4:
 
 ```
@@ -77,7 +77,7 @@ $contatos = SiteContato::whereBetween('motivo_contato', [1,4])->get();
 
 Já o metodo de busca whereNotBetween() retorna todos os valores que não estão entre aquele intervalo
 
-### Eloquent - Selecionando registros com dois ou mais Wheres
+## Eloquent - Selecionando registros com dois ou mais Wheres
 Suponhamos que queiramos utilizar where com vários filtros. Por exemplo que site_contatos tem nomes diferentes de Fernando, motivo_contato seja 1 ou 3 e data criada esteja entre 08-01-2020 e 31-08-2020:
 
 ``` 
@@ -86,12 +86,12 @@ use \App\Models\SiteContato;
 
 $contatos = SiteContato::where('nome', '<>', 'Fernando')
                         ->whereIn('motivo_contato', [1,3])
-                        ->whereBetween('created_at', ['2020-08-01 00:00:00', '2020-08-31 23:59:59']);
+                        ->whereBetween('created_at', ['2020-08-01 00:00:00', '2020-08-31 23:59:59'])->get();
 ```
 
 O operador lógico que está sendo utilizando nestes wheres é o operador `and`
 
-# Eloquent - Selecionando registros com orWhere()
+## Eloquent - Selecionando registros com orWhere()
 Suponhamos que queiramos  utilizar uma busca no banco na tabela site_contatos onde o nome seja diferente de Fernando, ou motivo_contato seja 1 ou 3 ou a data criada esteja entre 08-01-2020 e 31-08-2020:
 
 ``` 
@@ -100,5 +100,50 @@ use \App\Models\SiteContato;
 
 $contatos = SiteContato::where('nome', '<>', 'Fernando')
                         ->orWhereIn('motivo_contato', [1,3])
-                        ->orWhereBetween('created_at', ['2020-08-01 00:00:00', '2020-08-31 23:59:59']);
+                        ->orWhereBetween('created_at', ['2020-08-01 00:00:00', '2020-08-31 23:59:59'])->get();
+```
+
+## Eloquent - Selecionando registros com whereNull() e whereNotNull()
+Estes métodos de busca levam em consideração a existência do valor `null` dentro uma determinada coluna. Suponhamos que queiramos buscar o registro na tabela site_contatos onde a coluna update_at possua valor `null`:
+
+``` 
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::whereNull('updated_at')->get();
+```
+
+Para buscarmos registros na tabela onde retorne valores que não são nulos na coluna updated_at podemos utilizar o método WhereNotNull()
+
+``` 
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::whereNotNull('updated_at')->get();
+```
+
+## Eloquent - Selecionando registors com base em parâmetros do tipo data e hora
+> O tipo de coluna deve ser do tipo date o timestamp
+Digamos que queremos buscar registros onde a data seja na data 31-08-2020:
+
+``` 
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::whereDate('created_at', '31-08-2020')->get();
+```
+
+Também podemos realizar a busca através de dias, mês ou ano
+
+``` 
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::whereDay('created_at', '31')->get();
+$contatos = SiteContato::whereMonth('created_at', '08')->get();
+$contatos = SiteContato::whereYear('created_at', '2020')->get();
+```
+
+Podemos realizar buscas através das horas registradas
+
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::whereTime('created_at','=','20:00:00')->get(); //Todos os operadores lógicos são suportados nesse método
 ```

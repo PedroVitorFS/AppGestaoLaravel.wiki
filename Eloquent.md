@@ -122,6 +122,7 @@ $contatos = SiteContato::whereNotNull('updated_at')->get();
 
 ## Eloquent - Selecionando registors com base em parâmetros do tipo data e hora
 > O tipo de coluna deve ser do tipo date o timestamp
+
 Digamos que queremos buscar registros onde a data seja na data 31-08-2020:
 
 ``` 

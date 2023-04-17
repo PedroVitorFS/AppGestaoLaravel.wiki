@@ -148,3 +148,89 @@ use \App\Models\SiteContato;
 
 $contatos = SiteContato::whereTime('created_at','=','20:00:00')->get(); //Todos os operadores lógicos são suportados nesse método
 ```
+
+## Eloquent - Selecionando registros com whereColumn()
+Estes métodos de busca faz a comparação de registros entre duas colunas distintas. Por exemplo comparar se os valores entre o created_at e updated_at sejam iguais:
+ 
+```
+use \App\Models\SiteContato;
+
+//O método whereColumn() desconsidera valores nulos
+$contatos = SiteContato::whereColumn('created_at', '=','updated_at')->get();
+```
+
+## Eloquent - Selecionando registros aplicando precedência em operadores lógicos
+Digamos que nosso objetivo seja buscar registros na tabela site_contatos onde nome seja igual a Jorge ou a Ana e em outro conjunto de condições onde motivo_contato seja 1 ou 2 ou id esteja entre 4 e 6:
+
+```
+use \App\Models\SiteContato;
+
+//O método whereColumn() desconsidera valores nulos
+$contatos = SiteContato::where(function($query){
+    $query->where('nome', 'Jorge')->orWhere('nome', 'Ana');
+})(function($query){
+   $query->whereIn('motivo_contato', [1,2])->orWhereBetween('id', [4,6]); 
+})->get();
+```
+
+## Eloquent - Ordenando registros
+Podemos ordenar os registros através de uma determinada coluna de modo ascendente ou descendente
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::orderBy('nome', 'asc')->get();//busca ascendente
+$contatos = SiteContato::orderBy('nome', 'desc')->get();//busca descendente
+```
+Também é possível realizar ordenações de forma desencadeada
+
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::orderBy('nome', 'asc')->orderBy('motivo_contato', 'desc')->get();//busca ascendente
+```
+
+## Eloquent - Introdução a Collections
+Introdução a manipulação das Collections (Matriz de dados)
+
+## Eloquent - Collection first, last e reverse
+Podemos pegar o primeiro ou ultimo elemento de uma collection utilizando o método first() e last()
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::orderBy('nome', 'asc')->orderBy('motivo_contato', 'desc');//busca ascendente
+$primeiro = $contatos->first(); //pega o primeiro elemento
+$ultimo = $contatos->last(); //pega o ultimo elemento 
+$reverso = $contatos->reverse(); //inverte a ordem dos elementos
+```
+
+## Eloquent - Collection toArray e toJson
+O Collection é convertido para Array e para Json. Portanto os métodos de collection não podem ser usado nessas notações
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::all();
+$array_contatos = $contatos->toArray();
+$json_contatos = $contatos->toJson();
+```
+
+## Eloquent - Collection pluck
+O método pluck permite obter todos os valores de uma determinada chave. Por exemplo se desejarmos obter todos os emails de cada um dos objetos contidos na collection:
+
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::all()->pluck('email');
+
+```
+
+Para criar um array associativo contendo indices basta usar: 
+
+```
+use \App\Models\SiteContato;
+
+$contatos = SiteContato::all()->pluck('email', 'nome); // Emails com indices do nome
+
+```
+
+## Eloquent - Atualizando Registros (save)
+
